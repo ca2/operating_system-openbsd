@@ -1062,7 +1062,9 @@ namespace acme_openbsd
       
       auto pathToolBin = path_system()->tool_folder_path() / "bin";
       
-      psummary->m_strPathPrefix = ::string(pathHomeBin) + ":" + ::string(pathToolBin);
+      auto pathToolBinArchitecture = pathToolBin / strArchitecture;
+      
+      psummary->m_strPathPrefix = ::string(pathHomeBin) + ":" + ::string(pathToolBinArchitecture) + ":" + ::string(pathToolBin);
       
       this->set_environment_variable("__SYSTEM", psummary->m_strSystem);
       this->set_environment_variable("__SYSTEM_FAMILY", psummary->m_strSystemFamily);
