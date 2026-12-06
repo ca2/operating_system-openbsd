@@ -700,13 +700,56 @@ add_compile_definitions(_UNICODE)
 
 
 
+set(_ca2_target_id "${__SYSTEM_AMBIENT_RELEASE_ARCHITECTURE}")
+if("${_ca2_target_id}" STREQUAL "" AND DEFINED ENV{__SYSTEM_AMBIENT_RELEASE_ARCHITECTURE})
+   set(_ca2_target_id "$ENV{__SYSTEM_AMBIENT_RELEASE_ARCHITECTURE}")
+endif()
+
+if("${_ca2_target_id}" STREQUAL "")
+   set(_ca2_env_file "${WORKSPACE_FOLDER}/_project_root_instance/_environment")
+   if(EXISTS "${_ca2_env_file}")
+      file(STRINGS "${_ca2_env_file}" _ca2_env_lines
+         REGEX "^[ \t]*export[ \t]+__SYSTEM_AMBIENT_RELEASE_ARCHITECTURE=")
+      if(_ca2_env_lines)
+         list(GET _ca2_env_lines 0 _ca2_env_line)
+         if(_ca2_env_line MATCHES "__SYSTEM_AMBIENT_RELEASE_ARCHITECTURE=['\"]?([^'\" \t]+)['\"]?")
+            set(_ca2_target_id "${CMAKE_MATCH_1}")
+         endif()
+      endif()
+   endif()
+endif()
+
+if("${_ca2_target_id}" STREQUAL "" AND NOT "${SLASHED_OPERATING_SYSTEM}" STREQUAL "" AND NOT "${__TARGET_SYSTEM_ARCHITECTURE}" STREQUAL "")
+   set(_ca2_target_id "${SLASHED_OPERATING_SYSTEM}/${__TARGET_SYSTEM_ARCHITECTURE}")
+endif()
+
+if("${_ca2_target_id}" STREQUAL "" AND NOT "${DESKTOP_ENVIRONMENT_NAME}" STREQUAL "" AND NOT "${__TARGET_SYSTEM_ARCHITECTURE}" STREQUAL "")
+   set(_ca2_openbsd_release "${OPERATING_SYSTEM_RELEASE}")
+   if("${_ca2_openbsd_release}" STREQUAL "")
+      execute_process(COMMAND uname -r OUTPUT_VARIABLE _ca2_openbsd_release OUTPUT_STRIP_TRAILING_WHITESPACE)
+   endif()
+   if(NOT "${_ca2_openbsd_release}" STREQUAL "")
+      set(_ca2_target_id "openbsd/${DESKTOP_ENVIRONMENT_NAME}/${_ca2_openbsd_release}/${__TARGET_SYSTEM_ARCHITECTURE}")
+   endif()
+endif()
+
+if(NOT "${_ca2_target_id}" STREQUAL "")
+   set(_ca2_output_dir "${WORKSPACE_FOLDER}/build/${_ca2_target_id}/${tolower_cmake_build_type}")
+   set(_ca2_library_dir "${_ca2_output_dir}/library")
+else()
+   set(_ca2_output_dir "${CMAKE_BINARY_DIR}/output")
+   set(_ca2_library_dir "${CMAKE_BINARY_DIR}/library")
+endif()
+
+message(STATUS "CA2_BUILD_OUTPUT_DIR is ${_ca2_output_dir}")
+
 #set(LIBRARY_OUTPUT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/time-${OPERATING_SYSTEM_NAME}/x64/basis)
-set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR}/library)
+set(LIBRARY_OUTPUT_PATH "${_ca2_library_dir}")
 #set(EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/time-${OPERATING_SYSTEM_NAME}/x64/basis)
-set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/output)
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/library)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/output)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/output)
+set(EXECUTABLE_OUTPUT_PATH "${_ca2_output_dir}")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${_ca2_library_dir}")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${_ca2_output_dir}")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${_ca2_output_dir}")
 
 
 link_directories(/usr/lib)

@@ -912,7 +912,37 @@ namespace acme_openbsd
       fork([this, str]()
            {
 
-              ::system("xdg-open \"" + str + "\" & ");
+              bool bHasXdgOpen = posix_find_executable("xdg-open").has_character();
+
+              string_array_base straFallbacks;
+              if (bHasXdgOpen)
+              {
+                 straFallbacks.add("xdg-open");
+              }
+              straFallbacks.add("exo-open");
+
+              if (str.case_insensitive_begins("http://") || str.case_insensitive_begins("https://"))
+              {
+                 straFallbacks.add("firefox");
+                 straFallbacks.add("firefox-esr");
+                 straFallbacks.add("chromium");
+                 straFallbacks.add("chrome");
+                 straFallbacks.add("google-chrome");
+                 straFallbacks.add("iridium");
+                 straFallbacks.add("brave");
+                 straFallbacks.add("epiphany");
+                 straFallbacks.add("falkon");
+                 straFallbacks.add("opera");
+              }
+
+              if (!posix_try_open_internet_link(str, {}, straFallbacks))
+              {
+                 warning() << "acme_openbsd::node::shell_open could not open '" << str << "' (xdg-open "
+                           << (bHasXdgOpen ? "failed" : "not installed") << " and no fallback launcher succeeded).";
+                 ::errf_line("Could not open '%s': %s and no fallback launcher succeeded.",
+                             str.c_str(),
+                             bHasXdgOpen ? "'xdg-open' failed" : "'xdg-open' is not installed");
+              }
 
            });
 
