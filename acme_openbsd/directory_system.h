@@ -27,22 +27,22 @@ namespace acme_openbsd
 
       virtual ::file::path install() override;
       virtual ::file::path default_install() override;
-      virtual ::file::path beforeca2() override;
+      //virtual ::file::path beforeca2() override;
       virtual ::file::path module() override;
-      virtual ::file::path relative(::file::path path) override;
-      ::string appid() override;
-      virtual ::file::path appdata() override; // appdata
+      //virtual ::file::path relative(::file::path path) override;
+      //::string appid() override;
+      //virtual ::file::path appdata() override; // appdata
       virtual ::file::path archive() override;
       virtual ::file::path tool() override;
       //virtual ::file::path public_system() override;
       //virtual ::file::path system() override;
       virtual ::file::path userconfig() override;
-      virtual ::file::path config() override;
+      //virtual ::file::path config() override;
       virtual ::file::path local() override;
       virtual ::file::path sensitive() override;
       virtual ::file::path localconfig() override; // #vcs C:\\Users\\user\\AppData\\Roaming\\ca2\\localconfig
-      virtual ::file::path ca2roaming() override; // writable root (non-bin, non-exe)
-      virtual ::file::path ca2appdata() override; // writable root (non-bin, non-exe)
+      //virtual ::file::path ca2roaming() override; // writable root (non-bin, non-exe)
+      //virtual ::file::path ca2appdata() override; // writable root (non-bin, non-exe)
       virtual ::file::path roaming() override;
       virtual ::file::path program_data() override;
       virtual ::file::path public_root() override; // writable common root (non-bin, non-exe)
@@ -53,7 +53,7 @@ namespace acme_openbsd
       virtual ::file::path program_files() override;
       //virtual ::file::path program_data() override;
       virtual ::file::path stage(const ::scoped_string & strAppId, const ::scoped_string & strPlatform, const ::scoped_string & strConfiguration) override;
-      virtual ::file::path sys_temp() override;
+      //virtual ::file::path sys_temp() override;
       virtual ::string dir_root() override;
       //virtual ::file::path home() override;
       //virtual ::file::path program_data() override;
@@ -79,7 +79,7 @@ namespace acme_openbsd
 
       //virtual ::file::path pathfind(const ::scoped_string & pszEnv, const ::scoped_string & pszTopic, const ::scoped_string & pszMode) override;
 
-      virtual ::file::path user_appdata_local() override;
+      //virtual ::file::path user_appdata_local() override;
 
    };
 

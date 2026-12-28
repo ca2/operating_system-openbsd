@@ -82,12 +82,12 @@ namespace acme_openbsd
    }
 
 
-   ::file::path directory_system::appdata()
-   {
-
-      return ca2roaming() / "appdata" / this->appid();
-
-   }
+   // ::file::path directory_system::appdata()
+   // {
+   //
+   //    return ca2roaming() / "appdata" / this->appid();
+   //
+   // }
 
 
    //::file::path directory_system::public_system()
@@ -109,23 +109,23 @@ namespace acme_openbsd
    ::file::path directory_system::userconfig()
    {
 
-      return ca2roaming() / "user/config";
+      return roaming() / "user";
 
    }
 
 
-   ::file::path directory_system::config()
-   {
-
-      return ca2roaming() / "config";
-
-   }
+   // ::file::path directory_system::config()
+   // {
+   //
+   //    return ca2roaming() / "config";
+   //
+   // }
 
 
    ::file::path directory_system::local()
    {
 
-      return ca2roaming() / "local";
+      return home() / ".local";
 
    }
 
@@ -161,16 +161,16 @@ namespace acme_openbsd
    }
 
 
-   ::file::path directory_system::relative(::file::path path)
-   {
-
-      path.find_replace(":", "");
-
-      path.case_insensitive_ends_eat(".exe");
-
-      return path;
-
-   }
+   // ::file::path directory_system::relative(::file::path path)
+   // {
+   //
+   //    path.find_replace(":", "");
+   //
+   //    path.case_insensitive_ends_eat(".exe");
+   //
+   //    return path;
+   //
+   // }
 
    #ifdef _UWP
 
@@ -186,16 +186,16 @@ namespace acme_openbsd
    #else
 
 
-   ::string directory_system::appid()
-   {
-
-      ::file::path path = file_system()->module();
-
-      path = file_path_folder(path);
-
-      return path;
-
-   }
+   // ::string directory_system::appid()
+   // {
+   //
+   //    ::file::path path = file_system()->module();
+   //
+   //    path = file_path_folder(path);
+   //
+   //    return path;
+   //
+   // }
 
 
    #endif
@@ -325,12 +325,12 @@ namespace acme_openbsd
    }
 
 
-   ::file::path directory_system::beforeca2()
-   {
-
-      return file_path_folder(install());
-
-   }
+   // ::file::path directory_system::beforeca2()
+   // {
+   //
+   //    return file_path_folder(install());
+   //
+   // }
 
 
    ::file::path directory_system::program_files_x86()
@@ -387,12 +387,12 @@ namespace acme_openbsd
 
 
 
-   ::file::path directory_system::sys_temp()
-   {
-
-      return appdata() / "time";
-
-   }
+   // ::file::path directory_system::sys_temp()
+   // {
+   //
+   //    return appdata() / "time";
+   //
+   // }
 
 
    //::string directory_system::dir_root()
@@ -419,12 +419,12 @@ namespace acme_openbsd
    //}
 
 
-   ::file::path directory_system::ca2appdata()
-   {
-
-      return ca2roaming() / "appdata";
-
-   }
+   // ::file::path directory_system::ca2appdata()
+   // {
+   //
+   //    return ca2roaming() / "appdata";
+   //
+   // }
 
 
 
@@ -435,18 +435,18 @@ namespace acme_openbsd
 
    }
 
-   ::file::path directory_system::ca2roaming()
-   {
-
-      return roaming() / "ca2";
-
-   }
+   // ::file::path directory_system::ca2roaming()
+   // {
+   //
+   //    return roaming() / "ca2";
+   //
+   // }
 
 
    ::file::path directory_system::localconfig()
    {
 
-      return ca2roaming() / "localconfig";
+      return local() / "user";
 
    }
 
@@ -536,14 +536,14 @@ namespace acme_openbsd
    //}
 
 
-   ::file::path directory_system::user_appdata_local()
-   {
-
-      //return _shell_get_special_folder_path(CSIDL_LOCAL_APPDATA);
-
-      return home() / ".config";
-
-   }
+   // ::file::path directory_system::user_appdata_local()
+   // {
+   //
+   //    //return _shell_get_special_folder_path(CSIDL_LOCAL_APPDATA);
+   //
+   //    return home() / ".config";
+   //
+   // }
 
 
 } // namespace acme_openbsd
