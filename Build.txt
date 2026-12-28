@@ -12,4 +12,5 @@ apt-get install binutils-dev
 
 FreeImage Library  TBS<3
 
-apt-get install libfreeimage-dev
+FreeImage and its codecs build from source on OpenBSD 8.0 by default.
+Optional system build only (-DOPENBSD_USE_SYSTEM_FREEIMAGE=ON): doas pkg_add freeimage
